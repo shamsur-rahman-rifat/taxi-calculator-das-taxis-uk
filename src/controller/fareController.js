@@ -112,7 +112,7 @@ export const calculateFare = async (req, res) => {
       rate = 3.1;
     } else if (inUK) {
       stage = 3;
-      rate = 2.75;
+      rate = 3.1;
     } else {
       return res
         .status(400)
