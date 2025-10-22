@@ -59,11 +59,13 @@ export const calculateFare = async (req, res) => {
 
   try {
     const now = new Date();
-    const ukTime = new Date(
-      now.toLocaleString('en-GB', { timeZone: 'Europe/London' })
-    );
-    const hour = ukTime.getHours();
-    const isDaytime = hour >= 6 && hour < 22;
+    const ukHour = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Europe/London',
+      hour: 'numeric',
+      hour12: false
+    }).format(now);
+
+    const isDaytime = ukHour >= 6 && ukHour < 22;
 
     const [startDetails, endDetails] = await Promise.all([
       getLocationComponents(start),
